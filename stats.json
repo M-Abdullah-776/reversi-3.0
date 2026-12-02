@@ -1,0 +1,11 @@
+{
+  "games_played": 2,
+  "wins": 0,
+  "losses": 2,
+  "draws": 0,
+  "highest_score": 2,
+  "total_ai_moves": 70,
+  "total_nodes_expanded": 15683,
+  "total_branches_pruned": 7102,
+  "total_ai_time_ms": 3963.2199999999993
+}

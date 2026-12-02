@@ -1,0 +1,16 @@
+{
+  "weights": {
+    "positional": 1.66,
+    "corner": 19.234,
+    "mobility": 14.088,
+    "frontier": 3.534,
+    "stability": 13.723,
+    "parity": 13.884
+  },
+  "metadata": {
+    "best_fitness": 7.7812,
+    "generations": 4,
+    "population_size": 6,
+    "elapsed_seconds": 24.44
+  }
+}
