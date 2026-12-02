@@ -213,3 +213,11 @@ def fol_hint(payload: BoardStateRequest) -> Dict[str, object]:
         for item in ranked[:5]
     ]
     return {"recommended": serialized[0], "top_moves": serialized}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.getenv("PORT") or "10000")
+    uvicorn.run("backend.api:app", host="0.0.0.0", port=port)
+
