@@ -88,6 +88,7 @@
 
   const STORAGE_STATS_KEY = "skyblue_reversi_stats_v1";
   const STORAGE_API_KEY = "skyblue_reversi_api_url";
+  const STORAGE_THEME_KEY = "skyblue_reversi_theme";
 
   function getApiBaseUrl() {
     const saved = (localStorage.getItem(STORAGE_API_KEY) || "").trim().replace(/\/+$/, "");
@@ -196,14 +197,12 @@
     stats: loadStats(),
     gameGeneration: 0,
     timerId: null,
+    darkTheme: localStorage.getItem(STORAGE_THEME_KEY) === "dark",
   };
 
   const el = {
     board: document.getElementById("board"),
     statusLine: document.getElementById("status-line"),
-    folBanner: document.getElementById("fol-banner"),
-    metricsLine: document.getElementById("metrics-line"),
-    serverStatus: document.getElementById("server-status"),
     timerBadge: document.getElementById("timer-badge"),
     opponentAvatar: document.getElementById("opponent-avatar"),
     opponentName: document.getElementById("opponent-name"),
@@ -216,29 +215,21 @@
     btnModeToggle: document.getElementById("btn-mode-toggle"),
     btnMultiplayerNav: document.getElementById("btn-multiplayer-nav"),
     btnFolHint: document.getElementById("btn-fol-hint"),
+    btnThemeToggle: document.getElementById("btn-theme-toggle"),
     modalBackdrop: document.getElementById("modal-backdrop"),
     modalTitle: document.getElementById("modal-title"),
     modalBody: document.getElementById("modal-body"),
   };
 
-  async function checkBackendHealth() {
-    const api = getApiBaseUrl();
-    if (!api) {
-      el.serverStatus.textContent = "Set API URL in Options";
-      el.serverStatus.className = "server-pill offline";
-      return;
-    }
-    el.serverStatus.textContent = "Waking AI...";
-    el.serverStatus.className = "server-pill connecting";
-    try {
-      const res = await fetch(`${api}/health`, { method: "GET" });
-      if (!res.ok) throw new Error("Health check failed");
-      el.serverStatus.textContent = "AI Server Online";
-      el.serverStatus.className = "server-pill online";
-    } catch {
-      el.serverStatus.textContent = "AI Server Sleeping";
-      el.serverStatus.className = "server-pill offline";
-    }
+  function applyTheme() {
+    document.body.classList.toggle("dark-theme", state.darkTheme);
+    el.btnThemeToggle.textContent = state.darkTheme ? "☀️ Light" : "🌙 Dark";
+  }
+
+  function toggleTheme() {
+    state.darkTheme = !state.darkTheme;
+    localStorage.setItem(STORAGE_THEME_KEY, state.darkTheme ? "dark" : "light");
+    applyTheme();
   }
 
   function renderTimer() {
@@ -422,33 +413,25 @@
   async function refreshFolHint() {
     if (!state.showFolHint || state.gameOver || (!state.multiplayer && state.currentPlayer !== state.humanColor)) {
       state.folRecommended = null;
-      el.folBanner.classList.add("hidden");
       renderBoard();
       return;
     }
     const api = getApiBaseUrl();
-    if (!api) {
-      el.folBanner.textContent = "FOL Hint requires the Render Backend URL (set it in Options).";
-      el.folBanner.classList.remove("hidden");
-      return;
-    }
+    if (!api) return;
     try {
       const res = await fetch(`${api}/fol-hint`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ grid: state.grid, current_player: state.currentPlayer }),
       });
-      if (!res.ok) throw new Error("FOL error");
+      if (!res.ok) return;
       const data = await res.json();
       if (data.recommended) {
         state.folRecommended = data.recommended.move;
-        el.folBanner.innerHTML = `<strong>FOL Advisor (${data.recommended.coord}):</strong> ${data.recommended.summary} <em>[${data.recommended.matched_rules.join(", ")}]</em>`;
-        el.folBanner.classList.remove("hidden");
         renderBoard();
       }
     } catch {
-      el.folBanner.textContent = "Waiting for FOL Advisor from AI server...";
-      el.folBanner.classList.remove("hidden");
+      // Silently ignore while server wakes up
     }
   }
 
@@ -474,21 +457,14 @@
     return true;
   }
 
-  async function applyLocalOrRemoteMove(row, col, timedOut) {
+  async function applyLocalOrRemoteMove(row, col) {
     if (state.gameOver || state.aiThinking) return;
     if (!applyLocalMove(row, col)) return;
 
-    // Timer only begins counting once the user starts playing the game
+    // Timer starts only after the user begins playing
     state.gameStarted = true;
     state.folRecommended = null;
-    el.folBanner.classList.add("hidden");
     renderBoard();
-
-    if (timedOut) {
-      el.metricsLine.textContent = "Turn timer expired — auto-played legal move.";
-    } else if (state.multiplayer) {
-      el.metricsLine.textContent = "";
-    }
 
     if (!state.gameOver && !state.multiplayer && state.currentPlayer !== state.humanColor) {
       await triggerAiMove();
@@ -502,7 +478,7 @@
     const gen = state.gameGeneration;
     const api = getApiBaseUrl();
     if (!api) {
-      el.statusLine.textContent = "Set Render Backend URL in Options (or use Multiplayer).";
+      el.statusLine.textContent = "Set Backend API URL in Options (or use Multiplayer).";
       return;
     }
 
@@ -525,9 +501,6 @@
       const data = await res.json();
       if (gen !== state.gameGeneration) return;
 
-      el.serverStatus.textContent = "AI Server Online";
-      el.serverStatus.className = "server-pill online";
-
       state.grid = data.grid;
       state.currentPlayer = data.current_player ?? -state.humanColor;
       state.lastMove = data.move;
@@ -539,9 +512,6 @@
         state.stats.total_branches_pruned += data.metrics.pruned_branches;
         state.stats.total_ai_time_ms += data.metrics.elapsed_ms;
         saveStats(state.stats);
-
-        const rules = (data.metrics.fol_rules || []).slice(0, 3).join(", ") || "Heuristic";
-        el.metricsLine.textContent = `${PROFILES[state.profileKey].name}: ${data.coord || "Pass"} | Depth ${data.metrics.completed_depth} | Nodes ${data.metrics.nodes_expanded} | Pruned ${data.metrics.pruned_branches} | ${data.metrics.elapsed_ms} ms | ${rules}`;
       }
 
       state.aiThinking = false;
@@ -555,13 +525,10 @@
         startTimer();
         if (state.showFolHint) refreshFolHint();
       }
-    } catch (err) {
+    } catch {
       if (gen !== state.gameGeneration) return;
       state.aiThinking = false;
-      el.serverStatus.textContent = "AI Server Offline";
-      el.serverStatus.className = "server-pill offline";
-      el.statusLine.textContent = "Could not reach Render AI server — check Options.";
-      el.metricsLine.textContent = `API error: ${err.message}`;
+      el.statusLine.textContent = "Could not reach AI server — check Options.";
       renderBoard();
     }
   }
@@ -577,9 +544,7 @@
     state.lastMove = null;
     state.flippedSet = new Set();
     state.folRecommended = null;
-    el.folBanner.classList.add("hidden");
     resetTimerIdle();
-    el.metricsLine.textContent = "Make your first move to start the timer.";
     checkGameOverAndStatus();
     renderBoard();
 
@@ -653,7 +618,7 @@
   function showOptionsModal() {
     const currentApi = getApiBaseUrl();
     openModal(
-      "Game & Server Options",
+      "Game Options",
       `
         <div class="form-group">
           <label for="opt-profile">AI Opponent</label>
@@ -674,11 +639,11 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="opt-api">Render Backend API URL</label>
+          <label for="opt-api">Backend API URL</label>
           <input id="opt-api" type="url" placeholder="https://reversi-3-0-api.onrender.com" value="${currentApi}" />
         </div>
         <label class="check-row"><input id="opt-hints" type="checkbox" ${state.showValidHints ? "checked" : ""}/> Show valid move rings</label>
-        <label class="check-row"><input id="opt-fol" type="checkbox" ${state.showFolHint ? "checked" : ""}/> Show live FOL Strategic Hint</label>
+        <label class="check-row"><input id="opt-fol" type="checkbox" ${state.showFolHint ? "checked" : ""}/> Highlight FOL Hint on board</label>
         <label class="check-row"><input id="opt-timer" type="checkbox" ${state.timerEnabled ? "checked" : ""}/> Enable 30s turn timer</label>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
           <button id="opt-cancel" class="btn-secondary" type="button">Cancel</button>
@@ -703,7 +668,6 @@
       const colorChanged = newColor !== state.humanColor;
       state.humanColor = newColor;
       closeModal();
-      checkBackendHealth();
 
       if (colorChanged) {
         newGame();
@@ -715,7 +679,7 @@
         if (state.showFolHint) refreshFolHint();
         else {
           state.folRecommended = null;
-          el.folBanner.classList.add("hidden");
+          renderBoard();
         }
       }
     };
@@ -729,7 +693,7 @@
     const pruneRate = totalEval ? ((s.total_branches_pruned / totalEval) * 100).toFixed(1) : "0.0";
 
     openModal(
-      "Statistics & AI Telemetry",
+      "Statistics",
       `
         <div class="stats-grid">
           <div class="stat-box"><div class="k">Games Played</div><div class="v">${s.games_played}</div></div>
@@ -764,6 +728,7 @@
   document.getElementById("btn-mode-toggle").onclick = toggleMultiplayer;
   document.getElementById("btn-multiplayer-nav").onclick = toggleMultiplayer;
   document.getElementById("btn-stats").onclick = showStatsModal;
+  el.btnThemeToggle.onclick = toggleTheme;
   document.getElementById("modal-close").onclick = closeModal;
   el.modalBackdrop.onclick = (e) => {
     if (e.target === el.modalBackdrop) closeModal();
@@ -775,7 +740,6 @@
     if (state.showFolHint) refreshFolHint();
     else {
       state.folRecommended = null;
-      el.folBanner.classList.add("hidden");
       renderBoard();
     }
   };
@@ -788,17 +752,10 @@
        <p><strong>3. Pass & End:</strong> If a player has no legal move, their turn passes automatically. The game ends when neither player can move; highest disc count wins.</p>`
     );
 
-  document.getElementById("btn-about").onclick = () =>
-    openModal(
-      "About SkyBlue Reversi 3.0",
-      `<p><strong>SkyBlue Reversi 3.0</strong> combines a Vercel web frontend with a Render FastAPI AI backend powered by:</p>
-       <ul>
-         <li><strong>Minimax + Alpha-Beta Pruning + Iterative Deepening</strong></li>
-         <li><strong>First-Order Logic (FOL)</strong> strategic move ordering & live hints</li>
-         <li><strong>Genetic Algorithm (GA)</strong> tuned heuristic weights for Master opponent <strong>Aria</strong></li>
-       </ul>`
-    );
+  // Silent warm-up ping so Render wakes up in the background without cluttering the UI
+  const warmupApi = getApiBaseUrl();
+  if (warmupApi) fetch(`${warmupApi}/health`, { method: "GET" }).catch(() => {});
 
-  checkBackendHealth();
+  applyTheme();
   newGame();
 })();
