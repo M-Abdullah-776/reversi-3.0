@@ -9,11 +9,82 @@
   ];
 
   const PROFILES = {
-    alex: { key: "alex", name: "Alex", title: "Beginner (Depth 1)", code: "AL" },
-    bill: { key: "bill", name: "Bill", title: "Intermediate (Alpha-Beta Depth 3)", code: "BI" },
-    sophia: { key: "sophia", name: "Sophia", title: "Advanced (IDS Alpha-Beta Depth 5)", code: "SO" },
-    aria: { key: "aria", name: "Aria", title: "Master (GA-Tuned Alpha-Beta Depth 6)", code: "AR" },
+    alex: { key: "alex", name: "Alex", title: "Beginner (Depth 1)" },
+    bill: { key: "bill", name: "Bill", title: "Intermediate (Alpha-Beta Depth 3)" },
+    sophia: { key: "sophia", name: "Sophia", title: "Advanced (IDS Alpha-Beta Depth 5)" },
+    aria: { key: "aria", name: "Aria", title: "Master (GA-Tuned Alpha-Beta Depth 6)" },
   };
+
+  function avatarSvg(character) {
+    switch ((character || "you").toLowerCase()) {
+      case "bill":
+        return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="34" r="5" fill="#D8AE8E" stroke="#2A2018" stroke-width="2"/>
+          <circle cx="50" cy="34" r="5" fill="#D8AE8E" stroke="#2A2018" stroke-width="2"/>
+          <ellipse cx="32" cy="34" rx="18" ry="20" fill="#D8AE8E" stroke="#2A2018" stroke-width="2"/>
+          <path d="M13 28 C14 10, 50 10, 51 28 C44 19, 36 22, 32 18 C28 22, 20 19, 13 28 Z" fill="#4E3524" stroke="#24160E" stroke-width="2"/>
+          <path d="M21 27 L29 28 M35 28 L43 27" stroke="#3B2719" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="25" cy="32" r="2.4" fill="#1E1E1E"/>
+          <circle cx="39" cy="32" r="2.4" fill="#1E1E1E"/>
+          <path d="M21 43 Q27 37 32 40 Q37 37 43 43 Q37 45 32 42 Q27 45 21 43 Z" fill="#4E3524" stroke="#24160E" stroke-width="1.6"/>
+          <path d="M27 47 Q32 51 37 47" fill="none" stroke="#2A1D14" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      case "alex":
+        return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="34" r="5" fill="#ECC3A3" stroke="#2A2018" stroke-width="2"/>
+          <circle cx="50" cy="34" r="5" fill="#ECC3A3" stroke="#2A2018" stroke-width="2"/>
+          <ellipse cx="32" cy="34" rx="18" ry="20" fill="#ECC3A3" stroke="#2A2018" stroke-width="2"/>
+          <polygon points="14,25 19,10 27,16 35,9 44,15 50,25 32,22" fill="#2C2C34" stroke="#16161B" stroke-width="2"/>
+          <ellipse cx="25" cy="32" rx="5.5" ry="4.2" fill="#EAF6FF" stroke="#222" stroke-width="2"/>
+          <ellipse cx="39" cy="32" rx="5.5" ry="4.2" fill="#EAF6FF" stroke="#222" stroke-width="2"/>
+          <line x1="30.5" y1="32" x2="33.5" y2="32" stroke="#222" stroke-width="2"/>
+          <circle cx="25" cy="32" r="2" fill="#1E1E1E"/>
+          <circle cx="39" cy="32" r="2" fill="#1E1E1E"/>
+          <path d="M25 44 Q32 50 39 44" fill="none" stroke="#2A1D14" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      case "sophia":
+        return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="33" rx="22" ry="22" fill="#8E3B2E" stroke="#3F1913" stroke-width="2"/>
+          <ellipse cx="32" cy="35" rx="17" ry="19" fill="#E9BEA0" stroke="#2A2018" stroke-width="2"/>
+          <path d="M14 27 C17 11, 47 11, 50 27 C42 20, 22 20, 14 27 Z" fill="#9E4234" stroke="#3F1913" stroke-width="1.8"/>
+          <circle cx="25" cy="33" r="2.3" fill="#1E1E1E"/>
+          <circle cx="39" cy="33" r="2.3" fill="#1E1E1E"/>
+          <path d="M25 44 Q32 49 39 44" fill="none" stroke="#7A2424" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+      case "aria":
+        return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="32" rx="22" ry="21" fill="#243B6B" stroke="#101B36" stroke-width="2"/>
+          <ellipse cx="32" cy="35" rx="17" ry="19" fill="#E5B996" stroke="#2A2018" stroke-width="2"/>
+          <path d="M14 27 C17 11, 47 11, 50 27 C42 19, 22 19, 14 27 Z" fill="#243B6B" stroke="#101B36" stroke-width="1.8"/>
+          <path d="M17 22 Q32 14 47 22" fill="none" stroke="#F4C430" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="25" cy="33" r="2.3" fill="#1E1E1E"/>
+          <circle cx="39" cy="33" r="2.3" fill="#1E1E1E"/>
+          <path d="M26 44 Q32 49 38 44" fill="none" stroke="#2A1D14" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      case "player2":
+        return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="35" r="5" fill="#DFB48E" stroke="#2A2018" stroke-width="2"/>
+          <circle cx="50" cy="35" r="5" fill="#DFB48E" stroke="#2A2018" stroke-width="2"/>
+          <ellipse cx="32" cy="35" rx="18" ry="19" fill="#DFB48E" stroke="#2A2018" stroke-width="2"/>
+          <path d="M13 24 C15 9, 49 9, 51 24 Z" fill="#2E6DA4" stroke="#14324D" stroke-width="2"/>
+          <rect x="13" y="21" width="40" height="4.5" rx="2" fill="#1F4E78" stroke="#14324D" stroke-width="1.6"/>
+          <circle cx="25" cy="34" r="2.3" fill="#1E1E1E"/>
+          <circle cx="39" cy="34" r="2.3" fill="#1E1E1E"/>
+          <path d="M24 44 Q32 50 40 44" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      default:
+        return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="35" r="5" fill="#E3BA96" stroke="#2A2018" stroke-width="2"/>
+          <circle cx="50" cy="35" r="5" fill="#E3BA96" stroke="#2A2018" stroke-width="2"/>
+          <ellipse cx="32" cy="35" rx="18" ry="19" fill="#E3BA96" stroke="#2A2018" stroke-width="2"/>
+          <path d="M13 25 C15 9, 49 9, 51 25 Z" fill="#F0C23C" stroke="#5B4411" stroke-width="2"/>
+          <line x1="23" y1="20" x2="41" y2="20" stroke="#C9981B" stroke-width="2"/>
+          <circle cx="25" cy="34" r="2.3" fill="#1E1E1E"/>
+          <circle cx="39" cy="34" r="2.3" fill="#1E1E1E"/>
+          <path d="M23 44 Q32 51 41 44" fill="none" stroke="#231F20" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+    }
+  }
 
   const STORAGE_STATS_KEY = "skyblue_reversi_stats_v1";
   const STORAGE_API_KEY = "skyblue_reversi_api_url";
@@ -108,11 +179,13 @@
     grid: createInitialGrid(),
     currentPlayer: BLACK,
     humanColor: BLACK,
+    humanName: "You",
     profileKey: "bill",
     multiplayer: false,
     showValidHints: true,
     showFolHint: false,
     timerEnabled: true,
+    gameStarted: false,
     turnSecondsLeft: 30,
     aiThinking: false,
     gameOver: false,
@@ -120,11 +193,9 @@
     lastMove: null,
     flippedSet: new Set(),
     folRecommended: null,
-    folSummary: "",
     stats: loadStats(),
     gameGeneration: 0,
     timerId: null,
-    serverOnline: false,
   };
 
   const el = {
@@ -136,14 +207,14 @@
     timerBadge: document.getElementById("timer-badge"),
     opponentAvatar: document.getElementById("opponent-avatar"),
     opponentName: document.getElementById("opponent-name"),
-    opponentSub: document.getElementById("opponent-subtitle"),
-    opponentDisc: document.getElementById("opponent-disc-icon"),
+    opponentDiscBadge: document.getElementById("opponent-disc-badge"),
     opponentScore: document.getElementById("opponent-score"),
+    humanAvatar: document.getElementById("human-avatar"),
     humanName: document.getElementById("human-name"),
-    humanSub: document.getElementById("human-subtitle"),
-    humanDisc: document.getElementById("human-disc-icon"),
+    humanDiscBadge: document.getElementById("human-disc-badge"),
     humanScore: document.getElementById("human-score"),
-    btnMultiplayer: document.getElementById("btn-multiplayer"),
+    btnModeToggle: document.getElementById("btn-mode-toggle"),
+    btnMultiplayerNav: document.getElementById("btn-multiplayer-nav"),
     btnFolHint: document.getElementById("btn-fol-hint"),
     modalBackdrop: document.getElementById("modal-backdrop"),
     modalTitle: document.getElementById("modal-title"),
@@ -153,44 +224,32 @@
   async function checkBackendHealth() {
     const api = getApiBaseUrl();
     if (!api) {
-      state.serverOnline = false;
-      el.serverStatus.textContent = "Backend URL not set (Options -> API URL)";
+      el.serverStatus.textContent = "Set API URL in Options";
       el.serverStatus.className = "server-pill offline";
       return;
     }
-    el.serverStatus.textContent = "Waking AI server...";
+    el.serverStatus.textContent = "Waking AI...";
     el.serverStatus.className = "server-pill connecting";
     try {
       const res = await fetch(`${api}/health`, { method: "GET" });
       if (!res.ok) throw new Error("Health check failed");
-      state.serverOnline = true;
-      el.serverStatus.textContent = "AI Server Online (Render)";
+      el.serverStatus.textContent = "AI Server Online";
       el.serverStatus.className = "server-pill online";
     } catch {
-      state.serverOnline = false;
-      el.serverStatus.textContent = "AI Server Offline / Sleeping";
+      el.serverStatus.textContent = "AI Server Sleeping";
       el.serverStatus.className = "server-pill offline";
     }
   }
 
-  function startTimer() {
-    stopTimer();
-    if (!state.timerEnabled || state.gameOver || state.aiThinking) {
-      el.timerBadge.textContent = state.timerEnabled ? `${state.turnSecondsLeft}s` : "Timer Off";
-      el.timerBadge.className = "timer-pill";
+  function renderTimer() {
+    if (!state.timerEnabled) {
+      el.timerBadge.textContent = "Time: Off";
+      el.timerBadge.className = "timer-text";
       return;
     }
-    state.turnSecondsLeft = 30;
-    renderTimer();
-    state.timerId = setInterval(() => {
-      if (state.gameOver || state.aiThinking || !el.modalBackdrop.classList.contains("hidden")) return;
-      state.turnSecondsLeft--;
-      renderTimer();
-      if (state.turnSecondsLeft <= 0) {
-        stopTimer();
-        handleTurnTimeout();
-      }
-    }, 1000);
+    el.timerBadge.textContent = `Time: ${state.turnSecondsLeft}s`;
+    el.timerBadge.className =
+      state.gameStarted && state.turnSecondsLeft <= 7 ? "timer-text warn" : "timer-text";
   }
 
   function stopTimer() {
@@ -200,9 +259,35 @@
     }
   }
 
-  function renderTimer() {
-    el.timerBadge.textContent = `${state.turnSecondsLeft}s`;
-    el.timerBadge.className = state.turnSecondsLeft <= 7 ? "timer-pill warn" : "timer-pill";
+  function resetTimerIdle() {
+    stopTimer();
+    state.turnSecondsLeft = 30;
+    renderTimer();
+  }
+
+  function startTimer() {
+    stopTimer();
+    state.turnSecondsLeft = 30;
+    renderTimer();
+    if (!state.timerEnabled || !state.gameStarted || state.gameOver || state.aiThinking) {
+      return;
+    }
+    state.timerId = setInterval(() => {
+      if (
+        !state.gameStarted ||
+        state.gameOver ||
+        state.aiThinking ||
+        !el.modalBackdrop.classList.contains("hidden")
+      ) {
+        return;
+      }
+      state.turnSecondsLeft = Math.max(0, state.turnSecondsLeft - 1);
+      renderTimer();
+      if (state.turnSecondsLeft <= 0) {
+        stopTimer();
+        handleTurnTimeout();
+      }
+    }, 1000);
   }
 
   function handleTurnTimeout() {
@@ -214,27 +299,29 @@
 
   function updatePlayerBars() {
     const { black, white } = countDiscs(state.grid);
-    const aiColor = -state.humanColor;
+    const oppColor = -state.humanColor;
     const prof = PROFILES[state.profileKey];
 
     if (state.multiplayer) {
-      el.opponentAvatar.textContent = "P2";
+      el.opponentAvatar.innerHTML = avatarSvg("player2");
       el.opponentName.textContent = "Player 2";
-      el.opponentSub.textContent = `Playing as ${aiColor === BLACK ? "Black" : "White"}`;
+      el.humanAvatar.innerHTML = avatarSvg("you");
       el.humanName.textContent = "Player 1";
+      el.btnModeToggle.textContent = "Single Player";
     } else {
-      el.opponentAvatar.textContent = prof.code;
+      el.opponentAvatar.innerHTML = avatarSvg(state.profileKey);
       el.opponentName.textContent = prof.name;
-      el.opponentSub.textContent = prof.title;
-      el.humanName.textContent = "You";
+      el.humanAvatar.innerHTML = avatarSvg("you");
+      el.humanName.textContent = state.humanName || "You";
+      el.btnModeToggle.textContent = "Multiplayer";
     }
 
-    el.humanSub.textContent = `Playing as ${state.humanColor === BLACK ? "Black" : "White"}`;
-    el.humanDisc.className = `mini-disc ${state.humanColor === BLACK ? "black" : "white"}`;
-    el.opponentDisc.className = `mini-disc ${aiColor === BLACK ? "black" : "white"}`;
+    el.humanDiscBadge.className = `disc-score-badge ${state.humanColor === BLACK ? "black" : "white"}`;
+    el.opponentDiscBadge.className = `disc-score-badge ${oppColor === BLACK ? "black" : "white"}`;
     el.humanScore.textContent = state.humanColor === BLACK ? black : white;
-    el.opponentScore.textContent = aiColor === BLACK ? black : white;
-    el.btnMultiplayer.classList.toggle("active", state.multiplayer);
+    el.opponentScore.textContent = oppColor === BLACK ? black : white;
+
+    el.btnMultiplayerNav.classList.toggle("active", state.multiplayer);
     el.btnFolHint.classList.toggle("active", state.showFolHint);
   }
 
@@ -322,9 +409,10 @@
 
     const turnName = state.currentPlayer === BLACK ? "Black" : "White";
     if (state.multiplayer) {
-      el.statusLine.textContent = `${passedMsg}${turnName}'s turn`;
+      const pLabel = state.currentPlayer === state.humanColor ? "Player 1" : "Player 2";
+      el.statusLine.textContent = `${passedMsg}${pLabel}'s turn (${turnName}).`;
     } else if (state.currentPlayer === state.humanColor) {
-      el.statusLine.textContent = `${passedMsg}Your turn (${turnName})`;
+      el.statusLine.textContent = `${passedMsg}Your turn.`;
     } else {
       el.statusLine.textContent = `${passedMsg}${PROFILES[state.profileKey].name} is thinking...`;
     }
@@ -390,12 +478,16 @@
     if (state.gameOver || state.aiThinking) return;
     if (!applyLocalMove(row, col)) return;
 
+    // Timer only begins counting once the user starts playing the game
+    state.gameStarted = true;
     state.folRecommended = null;
     el.folBanner.classList.add("hidden");
     renderBoard();
 
     if (timedOut) {
-      el.metricsLine.textContent = "Turn timer expired — auto-played first legal move.";
+      el.metricsLine.textContent = "Turn timer expired — auto-played legal move.";
+    } else if (state.multiplayer) {
+      el.metricsLine.textContent = "";
     }
 
     if (!state.gameOver && !state.multiplayer && state.currentPlayer !== state.humanColor) {
@@ -410,7 +502,7 @@
     const gen = state.gameGeneration;
     const api = getApiBaseUrl();
     if (!api) {
-      el.statusLine.textContent = "Set Render Backend URL in Options (or switch to Multiplayer).";
+      el.statusLine.textContent = "Set Render Backend URL in Options (or use Multiplayer).";
       return;
     }
 
@@ -433,8 +525,7 @@
       const data = await res.json();
       if (gen !== state.gameGeneration) return;
 
-      state.serverOnline = true;
-      el.serverStatus.textContent = "AI Server Online (Render)";
+      el.serverStatus.textContent = "AI Server Online";
       el.serverStatus.className = "server-pill online";
 
       state.grid = data.grid;
@@ -450,7 +541,7 @@
         saveStats(state.stats);
 
         const rules = (data.metrics.fol_rules || []).slice(0, 3).join(", ") || "Heuristic";
-        el.metricsLine.textContent = `${PROFILES[state.profileKey].name} played ${data.coord || "Pass"} | Depth ${data.metrics.completed_depth} | Nodes ${data.metrics.nodes_expanded} | Pruned ${data.metrics.pruned_branches} | ${data.metrics.elapsed_ms} ms | ${rules}`;
+        el.metricsLine.textContent = `${PROFILES[state.profileKey].name}: ${data.coord || "Pass"} | Depth ${data.metrics.completed_depth} | Nodes ${data.metrics.nodes_expanded} | Pruned ${data.metrics.pruned_branches} | ${data.metrics.elapsed_ms} ms | ${rules}`;
       }
 
       state.aiThinking = false;
@@ -460,17 +551,16 @@
 
       if (!state.gameOver && state.currentPlayer !== state.humanColor) {
         await triggerAiMove();
-      } else if (!state.gameOver) {
+      } else if (!state.gameOver && state.gameStarted) {
         startTimer();
         if (state.showFolHint) refreshFolHint();
       }
     } catch (err) {
       if (gen !== state.gameGeneration) return;
       state.aiThinking = false;
-      state.serverOnline = false;
-      el.serverStatus.textContent = "AI Server Error / Waking Up";
+      el.serverStatus.textContent = "AI Server Offline";
       el.serverStatus.className = "server-pill offline";
-      el.statusLine.textContent = "Could not reach Render AI server — click Retry or check Options.";
+      el.statusLine.textContent = "Could not reach Render AI server — check Options.";
       el.metricsLine.textContent = `API error: ${err.message}`;
       renderBoard();
     }
@@ -480,6 +570,7 @@
     state.gameGeneration++;
     state.grid = createInitialGrid();
     state.currentPlayer = BLACK;
+    state.gameStarted = false;
     state.aiThinking = false;
     state.gameOver = false;
     state.gameOverRecorded = false;
@@ -487,15 +578,16 @@
     state.flippedSet = new Set();
     state.folRecommended = null;
     el.folBanner.classList.add("hidden");
-    el.metricsLine.textContent = "New game started — Black moves first.";
+    resetTimerIdle();
+    el.metricsLine.textContent = "Make your first move to start the timer.";
     checkGameOverAndStatus();
     renderBoard();
 
     if (!state.multiplayer && state.currentPlayer !== state.humanColor) {
+      state.gameStarted = true;
       triggerAiMove();
-    } else {
-      startTimer();
-      if (state.showFolHint) refreshFolHint();
+    } else if (state.showFolHint) {
+      refreshFolHint();
     }
   }
 
@@ -507,6 +599,55 @@
 
   function closeModal() {
     el.modalBackdrop.classList.add("hidden");
+  }
+
+  function showChangePlayerModal() {
+    openModal(
+      "Change Player & Opponent",
+      `
+        <div class="form-group">
+          <label for="cp-name">Your Name</label>
+          <input id="cp-name" type="text" value="${state.humanName}" maxlength="18" />
+        </div>
+        <div class="form-group">
+          <label for="cp-profile">AI Opponent</label>
+          <select id="cp-profile">
+            ${Object.values(PROFILES)
+              .map(
+                (p) =>
+                  `<option value="${p.key}" ${p.key === state.profileKey ? "selected" : ""}>${p.name} — ${p.title}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cp-color">Your Disc Color</label>
+          <select id="cp-color">
+            <option value="1" ${state.humanColor === BLACK ? "selected" : ""}>Black (Moves First)</option>
+            <option value="-1" ${state.humanColor === WHITE ? "selected" : ""}>White (Moves Second)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+          <button id="cp-cancel" class="btn-secondary" type="button">Cancel</button>
+          <button id="cp-save" class="btn-primary" type="button">Apply</button>
+        </div>
+      `
+    );
+
+    document.getElementById("cp-cancel").onclick = closeModal;
+    document.getElementById("cp-save").onclick = () => {
+      const newName = document.getElementById("cp-name").value.trim() || "You";
+      const newProfile = document.getElementById("cp-profile").value;
+      const newColor = Number(document.getElementById("cp-color").value);
+      const colorChanged = newColor !== state.humanColor;
+      state.humanName = newName;
+      state.profileKey = newProfile;
+      state.humanColor = newColor;
+      state.multiplayer = false;
+      closeModal();
+      if (colorChanged) newGame();
+      else renderBoard();
+    };
   }
 
   function showOptionsModal() {
@@ -536,7 +677,7 @@
           <label for="opt-api">Render Backend API URL</label>
           <input id="opt-api" type="url" placeholder="https://reversi-3-0-api.onrender.com" value="${currentApi}" />
         </div>
-        <label class="check-row"><input id="opt-hints" type="checkbox" ${state.showValidHints ? "checked" : ""}/> Show valid move dots</label>
+        <label class="check-row"><input id="opt-hints" type="checkbox" ${state.showValidHints ? "checked" : ""}/> Show valid move rings</label>
         <label class="check-row"><input id="opt-fol" type="checkbox" ${state.showFolHint ? "checked" : ""}/> Show live FOL Strategic Hint</label>
         <label class="check-row"><input id="opt-timer" type="checkbox" ${state.timerEnabled ? "checked" : ""}/> Enable 30s turn timer</label>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
@@ -564,10 +705,13 @@
       closeModal();
       checkBackendHealth();
 
-      if (colorChanged) newGame();
-      else {
+      if (colorChanged) {
+        newGame();
+      } else {
         renderBoard();
-        startTimer();
+        if (!state.timerEnabled) resetTimerIdle();
+        else if (state.gameStarted) startTimer();
+        else renderTimer();
         if (state.showFolHint) refreshFolHint();
         else {
           state.folRecommended = null;
@@ -609,23 +753,20 @@
     };
   }
 
+  function toggleMultiplayer() {
+    state.multiplayer = !state.multiplayer;
+    newGame();
+  }
+
   document.getElementById("btn-new-game").onclick = newGame;
   document.getElementById("btn-options").onclick = showOptionsModal;
-  document.getElementById("btn-change-opponent").onclick = showOptionsModal;
+  document.getElementById("btn-change-player").onclick = showChangePlayerModal;
+  document.getElementById("btn-mode-toggle").onclick = toggleMultiplayer;
+  document.getElementById("btn-multiplayer-nav").onclick = toggleMultiplayer;
   document.getElementById("btn-stats").onclick = showStatsModal;
   document.getElementById("modal-close").onclick = closeModal;
   el.modalBackdrop.onclick = (e) => {
     if (e.target === el.modalBackdrop) closeModal();
-  };
-
-  document.getElementById("btn-multiplayer").onclick = () => {
-    state.multiplayer = !state.multiplayer;
-    newGame();
-  };
-
-  document.getElementById("btn-swap-color").onclick = () => {
-    state.humanColor = -state.humanColor;
-    newGame();
   };
 
   document.getElementById("btn-fol-hint").onclick = () => {

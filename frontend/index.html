@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkyBlue Reversi 3.0 — AI Lab Edition</title>
+  <title>SkyBlue Reversi 3.0</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="config.js" onerror="window.__REVERSI_CONFIG__ = window.__REVERSI_CONFIG__ || {};"></script>
 </head>
@@ -13,62 +13,67 @@
       <h1 class="game-title">REVERSI</h1>
       <nav class="nav-links" aria-label="Game menu">
         <button id="btn-new-game" type="button">New Game</button>
+        <span class="nav-sep">|</span>
         <button id="btn-rules" type="button">Rules</button>
+        <span class="nav-sep">|</span>
         <button id="btn-about" type="button">About</button>
+        <span class="nav-sep">|</span>
         <button id="btn-options" type="button">Options</button>
-        <button id="btn-multiplayer" type="button">Multiplayer</button>
+        <span class="nav-sep">|</span>
+        <button id="btn-multiplayer-nav" type="button">Multiplayer</button>
+        <span class="nav-sep">|</span>
         <button id="btn-fol-hint" type="button">FOL Hint</button>
+        <span class="nav-sep">|</span>
         <button id="btn-stats" type="button">Statistics</button>
       </nav>
     </header>
 
     <main class="board-card">
-      <div class="server-bar">
-        <span id="server-status" class="server-pill connecting">Checking AI server...</span>
-        <span id="timer-badge" class="timer-pill">30s</span>
-      </div>
+      <div class="top-row">
+        <div id="timer-badge" class="timer-text">Time: 30s</div>
 
-      <section class="player-bar opponent-bar" aria-label="Opponent">
-        <div class="player-info">
-          <div class="avatar-badge opponent-avatar" id="opponent-avatar">AI</div>
-          <div>
-            <div class="player-name-row">
-              <span id="opponent-name" class="player-name">Bill</span>
-              <button id="btn-change-opponent" class="gold-link" type="button">Change...</button>
+        <div class="center-player">
+          <div class="avatar-score-row">
+            <div id="opponent-avatar" class="avatar-svg" aria-hidden="true"></div>
+            <div id="opponent-disc-badge" class="disc-score-badge white">
+              <span id="opponent-score">2</span>
             </div>
-            <div id="opponent-subtitle" class="player-sub">Intermediate (Alpha-Beta Depth 3)</div>
           </div>
+          <div id="opponent-name" class="player-label">Bill</div>
         </div>
-        <div class="score-pill">
-          <span id="opponent-disc-icon" class="mini-disc white"></span>
-          <span id="opponent-score" class="score-num">2</span>
+
+        <div class="top-right-status">
+          <span id="server-status" class="server-pill connecting">Waking AI...</span>
         </div>
-      </section>
+      </div>
 
       <section class="board-wrap">
         <div id="board" class="reversi-board" role="grid" aria-label="8 by 8 Reversi board"></div>
       </section>
 
-      <div id="status-line" class="status-line">Your turn (Black)</div>
+      <div id="status-line" class="status-line">Your turn.</div>
       <div id="fol-banner" class="fol-banner hidden"></div>
-      <div id="metrics-line" class="metrics-line">Ready — Minimax + Alpha-Beta + IDS + FOL + GA</div>
+      <div id="metrics-line" class="metrics-line">Make your first move to start the timer.</div>
 
-      <section class="player-bar human-bar" aria-label="Player">
-        <div class="player-info">
-          <div class="avatar-badge human-avatar">YOU</div>
-          <div>
-            <div class="player-name-row">
-              <span id="human-name" class="player-name">You</span>
-              <button id="btn-swap-color" class="gold-link" type="button">Switch Color</button>
+      <div class="bottom-row">
+        <div class="bottom-left">
+          <button id="btn-mode-toggle" class="mode-btn" type="button">Multiplayer</button>
+        </div>
+
+        <div class="center-player">
+          <div class="avatar-score-row">
+            <div id="human-avatar" class="avatar-svg" aria-hidden="true"></div>
+            <div id="human-disc-badge" class="disc-score-badge black">
+              <span id="human-score">2</span>
             </div>
-            <div id="human-subtitle" class="player-sub">Playing as Black</div>
           </div>
+          <div id="human-name" class="player-label">You</div>
         </div>
-        <div class="score-pill">
-          <span id="human-disc-icon" class="mini-disc black"></span>
-          <span id="human-score" class="score-num">2</span>
+
+        <div class="bottom-right">
+          <button id="btn-change-player" class="gold-link" type="button">Change player...</button>
         </div>
-      </section>
+      </div>
     </main>
   </div>
 
