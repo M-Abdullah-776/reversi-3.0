@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: reversi-3-0-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ALLOWED_ORIGINS
+        value: https://reversi-30.vercel.app,http://localhost:5173
